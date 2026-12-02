@@ -6,7 +6,7 @@ Controle de **nível de um reservatório** com lógica fuzzy. A planta é de 1ª
 
 | Parte | Integrante | Conteúdo | Arquivos |
 |---|---|---|---|
-| 1 | Integrante 1 | Aplicação, variáveis, set points, modelagem e calibração da planta (4.1 a 4.3, 4.8, 4.11) | `planta_reservatorio.py`, `calibracao_planta.py` |
+| 1 | Mateus Mendonça | Aplicação, variáveis, set points, modelagem e calibração da planta (4.1 a 4.3, 4.8, 4.11) | `planta_reservatorio.py`, `calibracao_planta.py` |
 | 2 | Integrante 2 | Projeto fuzzy, simulação em malha fechada e resultados (4.4 a 4.7, 4.10) | `controlador_fuzzy.py`, `funcoes_pertinencia.py`, `main_simulacao.py` |
 | 3 | Integrante 3 | ESP32 com MQTT e dashboard (4.8.1, 4.9) | `esp32_wokwi/`, `dashboard/`, `simulador_esp32.js` |
 
