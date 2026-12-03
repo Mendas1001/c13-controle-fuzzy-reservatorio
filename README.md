@@ -34,10 +34,10 @@ python funcoes_pertinencia.py      # gráficos do projeto fuzzy
 python main_simulacao.py           # 3 SPs + perturbação (use --mostrar para abrir as janelas)
 ```
 
-- **Wokwi:** crie um projeto ESP32 e cole `sketch.ino`, `diagram.json` e `libraries.txt` (PubSubClient).
+- **Wokwi:** crie um projeto ESP32 e cole os três arquivos da pasta `esp32_wokwi/`: `sketch.ino`, `diagram.json` e `libraries.txt` (PubSubClient).
 - **Dashboard:** abra `dashboard/index.html` no navegador, clique em *Enviar set points*, escolha o SP e clique em *Iniciar*.
 - **Sem Wokwi:** rode `npm install` e depois `node simulador_esp32.js`.
-- **Broker público:** se outro grupo usar o mesmo broker, troque o prefixo `finamor/reservatorio/` no sketch e no `app.js`.
+- **Broker público:** se outro grupo usar o mesmo broker, troque o prefixo `finamor/reservatorio/` em `esp32_wokwi/sketch.ino`, `dashboard/app.js` e `simulador_esp32.js`.
 
 ---
 
