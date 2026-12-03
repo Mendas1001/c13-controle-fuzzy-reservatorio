@@ -1,0 +1,10 @@
+BASE DE REGRAS FUZZY
+Linhas: Erro | Colunas: Variacao do erro | Saida: bomba
+
+e \ de      NG    NP    Z     PP    PG  
+----------------------------------------
+NG          MB    MB    MB    MB    B   
+NP          MB    B     B     M     A   
+Z           B     B     M     A     A   
+PP          B     M     A     A     MA  
+PG          A     MA    MA    MA    MA  
