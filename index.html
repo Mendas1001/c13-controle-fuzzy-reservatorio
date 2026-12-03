@@ -1,0 +1,108 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Controle Fuzzy de Nível</title>
+  <link rel="stylesheet" href="style.css" />
+  <script src="https://unpkg.com/mqtt/dist/mqtt.min.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+  <header class="header">
+    <div>
+      <h1>Controle Fuzzy de Nível do Reservatório</h1>
+      <p>ESP32 (Wokwi) · MQTT · Planta h[k] = a·h[k−1] + b·u[k] − d</p>
+    </div>
+    <div class="mqtt-status">
+      <span id="mqttIndicator" class="indicator offline"></span>
+      <span id="mqttText">MQTT desconectado</span>
+    </div>
+  </header>
+
+  <main class="container">
+    <section class="grid-top">
+      <!-- Painel de comandos -->
+      <div class="panel">
+        <h2>Set points</h2>
+        <div class="sp-inputs">
+          <label>SP1 (baixo)<input type="number" id="inSP1" value="30" min="0" max="100" step="1" /></label>
+          <label>SP2 (médio)<input type="number" id="inSP2" value="50" min="0" max="100" step="1" /></label>
+          <label>SP3 (alto)<input type="number" id="inSP3" value="70" min="0" max="100" step="1" /></label>
+        </div>
+        <button id="btnEnviarSP" class="primary full">Enviar set points</button>
+
+        <h3>Set point ativo</h3>
+        <div class="sp-select">
+          <button class="sp-btn" data-sp="1">SP1</button>
+          <button class="sp-btn" data-sp="2">SP2</button>
+          <button class="sp-btn" data-sp="3">SP3</button>
+        </div>
+
+        <h3>Simulação</h3>
+        <div class="row">
+          <button id="btnIniciar" class="success">Iniciar</button>
+          <button id="btnPausar" class="secondary">Pausar</button>
+          <button id="btnReset" class="danger">Resetar</button>
+        </div>
+
+        <h3>Perturbação: consumo da rede</h3>
+        <div class="slider-row">
+          <input type="range" id="inConsumo" min="0" max="0.6" step="0.05" value="0.15" />
+          <span id="txtConsumo">0.15 %/s</span>
+        </div>
+        <p class="hint">Nominal = 0.15 %/s. Aumente para simular mais consumo e ver o controlador compensar.</p>
+      </div>
+
+      <!-- Tanque -->
+      <div class="panel tank-panel">
+        <h2>Reservatório</h2>
+        <div class="tank">
+          <div id="tankWater" class="water"></div>
+          <div id="tankSP" class="sp-line"><span>SP</span></div>
+          <div id="tankLabel" class="tank-label">-- %</div>
+        </div>
+        <div class="pump">
+          <span>Bomba</span>
+          <div class="pump-bar"><div id="pumpFill"></div></div>
+          <span id="pumpTxt">-- %</span>
+        </div>
+      </div>
+
+      <!-- Cards -->
+      <div class="cards">
+        <div class="card"><h3>Nível h</h3><p id="cNivel">--</p></div>
+        <div class="card"><h3>Set point ativo</h3><p id="cSP">--</p></div>
+        <div class="card"><h3>Erro e</h3><p id="cErro">--</p></div>
+        <div class="card"><h3>Variação Δe</h3><p id="cDelta">--</p></div>
+        <div class="card"><h3>Bomba u</h3><p id="cBomba">--</p></div>
+        <div class="card"><h3>Consumo d</h3><p id="cConsumo">--</p></div>
+        <div class="card"><h3>Tempo simulado</h3><p id="cTempo">--</p></div>
+        <div class="card"><h3>Estado</h3><p id="cEstado">--</p></div>
+      </div>
+    </section>
+
+    <section class="charts">
+      <div class="chart-card wide">
+        <div class="chart-head">
+          <h2>Nível × Set point</h2>
+          <div class="row">
+            <button id="btnLimpar" class="secondary small">Limpar gráficos</button>
+            <button id="btnCSV" class="primary small">Exportar CSV</button>
+          </div>
+        </div>
+        <canvas id="chartNivel"></canvas>
+      </div>
+      <div class="chart-card"><h2>Erro</h2><canvas id="chartErro"></canvas></div>
+      <div class="chart-card"><h2>Saída do controlador (bomba)</h2><canvas id="chartBomba"></canvas></div>
+    </section>
+
+    <section class="panel">
+      <h2>Última telemetria</h2>
+      <pre id="json">{}</pre>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>

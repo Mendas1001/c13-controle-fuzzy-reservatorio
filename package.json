@@ -1,0 +1,13 @@
+{
+  "name": "fuzzy-reservatorio",
+  "version": "1.0.0",
+  "description": "Simulador Node do ESP32 para o controle fuzzy de nivel",
+  "main": "simulador_esp32.js",
+  "scripts": {
+    "simulador": "node simulador_esp32.js"
+  },
+  "license": "ISC",
+  "dependencies": {
+    "mqtt": "^5.15.1"
+  }
+}

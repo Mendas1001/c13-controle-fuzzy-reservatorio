@@ -1,0 +1,91 @@
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  font-family: "Segoe UI", system-ui, sans-serif;
+  background: #0f172a;
+  color: #e2e8f0;
+}
+.header {
+  display: flex; justify-content: space-between; align-items: center;
+  padding: 18px 28px; background: #111c33; border-bottom: 1px solid #1e2d4d;
+}
+.header h1 { margin: 0; font-size: 22px; }
+.header p { margin: 4px 0 0; color: #94a3b8; font-size: 13px; }
+.mqtt-status { display: flex; align-items: center; gap: 8px; font-size: 14px; }
+.indicator { width: 12px; height: 12px; border-radius: 50%; }
+.indicator.online { background: #22c55e; box-shadow: 0 0 8px #22c55e; }
+.indicator.offline { background: #ef4444; }
+
+.container { padding: 22px 28px; display: flex; flex-direction: column; gap: 20px; }
+.grid-top { display: grid; grid-template-columns: 320px 220px 1fr; gap: 20px; }
+@media (max-width: 1100px) { .grid-top { grid-template-columns: 1fr 1fr; } .cards { grid-column: span 2; } }
+@media (max-width: 700px) { .grid-top { grid-template-columns: 1fr; } .cards { grid-column: auto; } }
+
+.panel, .chart-card, .card {
+  background: #111c33; border: 1px solid #1e2d4d; border-radius: 12px; padding: 16px;
+}
+.panel h2, .chart-card h2 { margin: 0 0 12px; font-size: 16px; }
+.panel h3 { margin: 16px 0 8px; font-size: 13px; color: #94a3b8; font-weight: 600; }
+
+.sp-inputs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; margin-bottom: 10px; }
+.sp-inputs label { font-size: 12px; color: #94a3b8; display: flex; flex-direction: column; gap: 4px; }
+input[type=number] {
+  background: #0b1325; color: #e2e8f0; border: 1px solid #2a3b60;
+  border-radius: 8px; padding: 8px; font-size: 15px; width: 100%;
+}
+.row { display: flex; gap: 8px; flex-wrap: wrap; }
+.sp-select { display: grid; grid-template-columns: repeat(3, 1fr); gap: 8px; }
+
+button {
+  border: none; border-radius: 8px; padding: 9px 14px; font-weight: 600;
+  cursor: pointer; color: #fff; background: #334155; font-size: 14px;
+}
+button:hover { filter: brightness(1.15); }
+button.primary { background: #2563eb; }
+button.success { background: #16a34a; }
+button.danger { background: #dc2626; }
+button.secondary { background: #475569; }
+button.small { padding: 6px 10px; font-size: 12px; }
+button.full { width: 100%; }
+.sp-btn.ativo { background: #0ea5e9; box-shadow: 0 0 0 2px #7dd3fc inset; }
+
+.slider-row { display: flex; align-items: center; gap: 10px; }
+.slider-row input { flex: 1; }
+.hint { font-size: 12px; color: #64748b; margin: 6px 0 0; }
+
+.tank-panel { display: flex; flex-direction: column; align-items: center; }
+.tank {
+  position: relative; width: 130px; height: 260px; border: 3px solid #64748b;
+  border-top: none; border-radius: 0 0 14px 14px; overflow: hidden; background: #0b1325;
+}
+.water {
+  position: absolute; bottom: 0; left: 0; right: 0; height: 0%;
+  background: linear-gradient(#38bdf8, #0369a1); transition: height 0.4s;
+}
+.sp-line {
+  position: absolute; left: -2px; right: -2px; bottom: 50%;
+  border-top: 2px dashed #facc15; transition: bottom 0.4s;
+}
+.sp-line span { position: absolute; right: 4px; top: -18px; font-size: 11px; color: #facc15; }
+.tank-label {
+  position: absolute; width: 100%; top: 45%; text-align: center;
+  font-size: 22px; font-weight: 700; text-shadow: 0 1px 4px #000;
+}
+.pump { margin-top: 14px; width: 100%; display: flex; align-items: center; gap: 8px; font-size: 13px; }
+.pump-bar { flex: 1; height: 10px; background: #0b1325; border-radius: 5px; overflow: hidden; }
+#pumpFill { height: 100%; width: 0; background: #f97316; transition: width 0.4s; }
+
+.cards { display: grid; grid-template-columns: repeat(4, 1fr); gap: 12px; align-content: start; }
+.card h3 { margin: 0; font-size: 12px; color: #94a3b8; font-weight: 600; }
+.card p { margin: 8px 0 0; font-size: 22px; font-weight: 700; }
+
+.charts { display: grid; grid-template-columns: 1fr 1fr; gap: 20px; }
+.chart-card.wide { grid-column: span 2; }
+@media (max-width: 900px) { .charts { grid-template-columns: 1fr; } .chart-card.wide { grid-column: auto; } }
+.chart-head { display: flex; justify-content: space-between; align-items: center; }
+canvas { max-height: 300px; }
+
+pre {
+  background: #0b1325; padding: 12px; border-radius: 8px; overflow-x: auto;
+  font-size: 12px; color: #a5b4fc; margin: 0;
+}
